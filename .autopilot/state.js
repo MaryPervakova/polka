@@ -2,7 +2,7 @@ window.STATE =
 {
   "version": 2,
   "slug": "catalog-redesign",
-  "dir": "2026-11-26-catalog-redesign--wip",
+  "dir": "2026-11-26-catalog-redesign",
   "title": "Каталог «Полки» по макету",
   "mode": "manual",
   "depth": "strict",
@@ -11,10 +11,10 @@ window.STATE =
   "memoryFile": "AGENTS.md",
   "memoryOwner": "user",
   "skillDir": "/Users/maria/.agents/skills/autopilot",
-  "baseCommit": null,
+  "baseCommit": "87d9342",
   "startedAt": "2026-11-26T16:22:54+03:00",
-  "updatedAt": "2026-11-26T16:30:34+03:00",
-  "finishedAt": null,
+  "updatedAt": "2026-11-26T16:45:41+03:00",
+  "finishedAt": "2026-11-26T16:45:41+03:00",
   "stages": [
     {
       "id": "preflight",
@@ -42,26 +42,33 @@ window.STATE =
     },
     {
       "id": "plan",
-      "status": "active",
-      "startedAt": "2026-11-26T16:29:42+03:00"
+      "status": "done",
+      "startedAt": "2026-11-26T16:29:42+03:00",
+      "finishedAt": "2026-11-26T16:32:08+03:00"
     },
     {
       "id": "build",
-      "status": "pending"
+      "status": "done",
+      "startedAt": "2026-11-26T16:32:08+03:00",
+      "finishedAt": "2026-11-26T16:40:23+03:00"
     },
     {
       "id": "review",
-      "status": "pending"
+      "status": "done",
+      "startedAt": "2026-11-26T16:40:23+03:00",
+      "finishedAt": "2026-11-26T16:41:28+03:00"
     },
     {
       "id": "final",
-      "status": "pending"
+      "status": "done",
+      "startedAt": "2026-11-26T16:41:28+03:00",
+      "finishedAt": "2026-11-26T16:45:41+03:00"
     }
   ],
   "requirements": {
     "total": 3,
-    "done": 0,
-    "inTicket": 3,
+    "done": 3,
+    "inTicket": 0,
     "inSpec": 0,
     "placeholder": 0,
     "deferred": 0,
@@ -86,12 +93,22 @@ window.STATE =
       ],
       "review": "нет",
       "model": "обычная",
-      "status": "pending",
+      "status": "done",
       "retries": 0,
-      "repairs": 0
+      "repairs": 0,
+      "startedAt": "2026-11-26T16:32:08+03:00",
+      "finishedAt": "2026-11-26T16:40:23+03:00",
+      "tests": {
+        "passed": 3,
+        "failed": 0
+      },
+      "commit": "5d79114"
     }
   ],
-  "tests": null,
+  "tests": {
+    "passed": 3,
+    "failed": 0
+  },
   "debt": {
     "placeholders": [],
     "assumptions": [],
@@ -105,7 +122,11 @@ window.STATE =
     "items": []
   },
   "concerns": [],
-  "blind": null,
+  "blind": {
+    "checked": 3,
+    "matched": 3,
+    "mismatches": []
+  },
   "beats": [
     "2026-11-26T16:22:54+03:00",
     "2026-11-26T16:23:02+03:00",
@@ -116,9 +137,16 @@ window.STATE =
     "2026-11-26T16:26:55+03:00",
     "2026-11-26T16:29:42+03:00",
     "2026-11-26T16:30:08+03:00",
-    "2026-11-26T16:30:34+03:00"
+    "2026-11-26T16:30:34+03:00",
+    "2026-11-26T16:31:23+03:00",
+    "2026-11-26T16:32:08+03:00",
+    "2026-11-26T16:40:23+03:00",
+    "2026-11-26T16:41:28+03:00",
+    "2026-11-26T16:45:03+03:00",
+    "2026-11-26T16:45:06+03:00",
+    "2026-11-26T16:45:41+03:00"
   ],
-  "rev": 16,
+  "rev": 27,
   "waiting": null,
   "waits": [
     {
@@ -130,6 +158,11 @@ window.STATE =
       "kind": "spec",
       "from": "2026-11-26T16:26:55+03:00",
       "to": "2026-11-26T16:29:42+03:00"
+    },
+    {
+      "kind": "plan",
+      "from": "2026-11-26T16:31:23+03:00",
+      "to": "2026-11-26T16:32:08+03:00"
     }
   ],
   "log": [
@@ -228,23 +261,91 @@ window.STATE =
       "g": "G3",
       "ok": true,
       "problems": 0
+    },
+    {
+      "t": "2026-11-26T16:31:23+03:00",
+      "k": "ask",
+      "kind": "plan",
+      "note": "План готов. Ожидаем согласования перед разработкой."
+    },
+    {
+      "t": "2026-11-26T16:32:08+03:00",
+      "k": "answered",
+      "kind": "plan"
+    },
+    {
+      "t": "2026-11-26T16:32:08+03:00",
+      "k": "stage",
+      "id": "build",
+      "act": "start"
+    },
+    {
+      "t": "2026-11-26T16:32:08+03:00",
+      "k": "ticket",
+      "ids": [
+        "01"
+      ],
+      "act": "start"
+    },
+    {
+      "t": "2026-11-26T16:40:23+03:00",
+      "k": "ticket",
+      "ids": [
+        "01"
+      ],
+      "act": "done",
+      "tests": {
+        "passed": 3,
+        "failed": 0
+      }
+    },
+    {
+      "t": "2026-11-26T16:40:23+03:00",
+      "k": "stage",
+      "id": "review",
+      "act": "start"
+    },
+    {
+      "t": "2026-11-26T16:41:28+03:00",
+      "k": "stage",
+      "id": "final",
+      "act": "start"
+    },
+    {
+      "t": "2026-11-26T16:45:03+03:00",
+      "k": "gate",
+      "g": "G4",
+      "ok": true,
+      "checked": 3,
+      "matched": 3
+    },
+    {
+      "t": "2026-11-26T16:45:06+03:00",
+      "k": "tests",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "t": "2026-11-26T16:45:41+03:00",
+      "k": "finish",
+      "result": "Каталог по фрейму 57:350 и общая панель проверены из чистого клона."
     }
   ],
   "reqList": [
     {
       "id": "R01",
       "text": "Переделать интерфейс «Полки» по моему макету",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R02",
       "text": "сохранив утверждённые функции",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R03",
       "text": "и бизнес-правила",
-      "status": "in-ticket"
+      "status": "done"
     }
   ],
   "gates": {
@@ -265,7 +366,13 @@ window.STATE =
       "ok": true,
       "at": "2026-11-26T16:30:34+03:00",
       "problems": 0
+    },
+    "G4": {
+      "ok": true,
+      "at": "2026-11-26T16:45:03+03:00",
+      "checked": 3,
+      "matched": 3
     }
   },
-  "result": null
+  "result": "Каталог по фрейму 57:350 и общая панель проверены из чистого клона."
 }

@@ -8,3 +8,5 @@
 Стек проекта: React 19, TypeScript 6, Vite 8, IC Kit v0.2.0, стили CSS и sx. Точные версии зафиксированы в package-lock.json. Установка по необходимости — npm ci, локальный запуск — npm run dev. Общая проверка — npm run lint && npm run build && npm test. Отдельный файл — node --test server/store.test.mjs.
 
 Работать поверх фактической рабочей версии featyrecatalog с её незакоммиченными изменениями. Перед разработкой зафиксировать исходный вид и сравнивать с ним изменения этой задачи. Сохранить исходники polka-transfer, рабочие данные, контракт Excel и изменения предыдущей сборки.
+
+В реализации CatalogIcon получает имя одного из локальных SVG. Контракты Catalog, GET /api/state и POST /api/command сохранены.

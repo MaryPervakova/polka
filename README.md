@@ -1,75 +1,57 @@
-# React + TypeScript + Vite
+# Полка
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Внутренний каталог команды дизайна: сведения о страницах, ссылки на материалы, поиск и справочные изменения. MVP заменяет первый файл реестра; планирование остаётся следующим этапом.
 
-Currently, two official plugins are available:
+## Состояние на 26 ноября 2026 года
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Продуктовые правила согласованы. Пользователь выбрал React, TypeScript, Vite, компоненты `.tsx`, базовый CSS и стили компонентов через `sx`; основное хранилище — Excel `.xlsx`. IC Kit сохраняется как дизайн-система. Первый этап локальный на компьютере инициатора, затем предполагается сервер компании; корпоративный SSO ещё в разработке.
 
-## React Compiler
+Реализован локальный интерфейс: каталог, поиск и множественные фильтры, отдельная карточка, создание/редактирование, превью, корзина и справочники. Сохранение выполняется в `data/polka.xlsx` через локальный API. IC Kit v0.2.0 подключён как официальный поднабор исходников с лицензией: Button, CSS и шрифты Moscow Sans W. Локальные компоненты поддерживают sx.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Локальная версия предназначена для инициатора. SSO, командные права и первоначальный импорт ещё не подключены. Реальные карточки и люди не подменены примерами. Сначала прочитайте [текущее состояние](docs/current-state.md), затем [требования](docs/product-requirements.md). Правила агента — в [AGENTS.md](AGENTS.md).
 
-## Expanding the ESLint configuration
+## Карта документации
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Документ | Что определяет |
+| --- | --- |
+| [product-vision.md](docs/product-vision.md) | Цель, аудитория, критерий успеха |
+| [product-requirements.md](docs/product-requirements.md) | Утверждённый MVP и отложенные функции |
+| [business-rules.md](docs/business-rules.md) | Права, статусы, проверки, реестр решений и оставшиеся технические вопросы |
+| [user-flows.md](docs/user-flows.md) | Подтверждённые сценарии и связи с проектом экранов |
+| [design-guidelines.md](docs/design-guidelines.md) | Схема UI-01–07, маршруты, формы, диалоги, пустые и ошибочные состояния |
+| [ux-writing.md](docs/ux-writing.md) | Утверждённые подписи и проекты дополнительных сообщений |
+| [architecture.md](docs/architecture.md) | Проект D-01–06: XLSX-сохранение, конфликты, API, sx, превью и восстановление |
+| [data-model.md](docs/data-model.md) | Все 18 необязательных пользовательских полей и проект 12 листов/колонок Excel v1 |
+| [AGENTS.md](AGENTS.md) | Порядок работы Codex, сохранение решений и запуск autopilot |
+| [development.md](docs/development.md) | Текущее окружение, проверка будущей реализации и порядок работы |
+| [roadmap.md](docs/roadmap.md) | Последовательность разработки и условия завершения |
+| [current-state.md](docs/current-state.md) | Факты, выполненные проверки, ограничения и ближайший шаг |
+| [test-checklist.md](docs/test-checklist.md) | 68 продуктовых пунктов приёмки и проект технической проверки |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Это 13 документов по согласованной структуре плюс README. [Историческая проверка стека](docs/research/stack-evaluation.md) — дополнительная заметка; её рекомендация PostgreSQL отклонена выбором Excel и не должна возвращаться вместо пользовательского решения.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Исходные материалы
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Четыре файла [polka-transfer/](polka-transfer/) сохранены без изменений: [brief v0.30](polka-transfer/product-brief.md), [сценарии v0.27](polka-transfer/scenarios-and-rules.md), [словарь v0.10](polka-transfer/data-dictionary.md), [план импорта v0.6](polka-transfer/import-plan.md). Поздние решения текущего чата имеют приоритет, в частности отсутствие обязательных полей и выбор Excel.
 
-```
+source-registry-snapshot.json и import-review.csv пока отсутствуют. До восстановления и сверки импорт заблокирован; это не мешает подготовке спецификации и локального интерфейса. Рабочая книга приложения не заменяет эти исходники.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Локальный запуск
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Установить зависимости: `npm ci`. Для разработки — `npm run dev`, для собранной версии — `npm run build`, затем `npm run preview -- --port 4173`. Адрес выводится в терминале. API и интерфейс запускаются вместе, только на 127.0.0.1. Dev и preview с одной папкой данных одновременно не запускать.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+При первом запуске создаётся пустая книга, 28 тематик и 11 тегов. `POLKA_DATA_DIR` задаёт папку данных; по умолчанию — `data/`. Книга и превью исключены из Git. Рабочую книгу изменяет только «Полка», для просмотра в Excel открывайте копию. Подробности — [development.md](docs/development.md).
 
-```
+| Команда | Что делает |
+| --- | --- |
+| `npm run dev` | Интерфейс и локальный Excel API в режиме разработки |
+| `npm run build` | Выполняет `tsc -b` и сборку Vite в dist |
+| `npm run lint` | Запускает текущий ESLint |
+| `npm run preview` | Локальный просмотр сборки с Excel API; не сервер компании |
+| `npm test` | Проверки хранилища и HTTP API на временных книгах |
+
+Текущий шаблон использует @vitejs/plugin-react, обычный CSS и `.tsx`. React Compiler не подключён. В исходном README были ссылки на [plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) и альтернативный [plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc), а также рекомендации type-aware linting; полезные сведения сохранены в [development.md](docs/development.md). Это не поручение менять транспайлер, ESLint или устанавливать плагины.
+
+## Autopilot
+
+В процесс включён установленный навык autopilot, порядок — в [development.md](docs/development.md#autopilot). 26 ноября редизайн каталога и общей панели выполнен через `/autopilot manual strict`. Пользователь согласовал спецификацию и план. Решения и результат — в [текущем состоянии](docs/current-state.md). Разрешение подготовить документацию не разрешает автоматически установку, реализацию, публикацию или командный доступ.
