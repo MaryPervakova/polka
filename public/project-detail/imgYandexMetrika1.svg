@@ -1,0 +1,32 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="yandex-metrika 1">
+<g clip-path="url(#clip0_0_403)">
+<path id="Vector" d="M0 0.00147368H28V28.0015H0V0.00147368Z" fill="url(#paint0_linear_0_403)"/>
+<path id="Vector_2" d="M0 17.2312H8.6156V28H0V17.2312Z" fill="url(#paint1_linear_0_403)"/>
+<path id="Vector_3" d="M8.6156 13.7844C8.6156 11.9756 8.6156 11.0705 8.9677 10.3796C9.27684 9.77125 9.77125 9.27684 10.3796 8.9677C11.0705 8.6156 11.9756 8.6156 13.7844 8.6156H19.3844V28H8.6156V13.7844Z" fill="url(#paint2_linear_0_403)"/>
+<path id="Vector_4" d="M19.3844 0H28V28H19.3844V0Z" fill="url(#paint3_linear_0_403)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_403" x1="20.0662" y1="20.3001" x2="-3.0338" y2="-11.8999" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4643B9"/>
+<stop offset="1" stop-color="#1E8AFF"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_403" x1="9.1826" y1="24.2739" x2="-16.2841" y2="19.838" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF002E"/>
+<stop offset="1" stop-color="#FFADA1"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_403" x1="74.8461" y1="70.5383" x2="81.2574" y2="18.1062" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3C3BA0"/>
+<stop offset="0.49" stop-color="#1E8AFF"/>
+<stop offset="1" stop-color="#00B2FF"/>
+</linearGradient>
+<linearGradient id="paint3_linear_0_403" x1="19.3844" y1="1.4399" x2="43.7682" y2="14.0399" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFEA1A"/>
+<stop offset="1" stop-color="#FFB800"/>
+</linearGradient>
+<clipPath id="clip0_0_403">
+<rect width="28" height="28" rx="8" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -86,6 +86,12 @@ export function polkaApi() {
             const now = new Date().toISOString();
             const card = {
               ...input,
+              metrikaUrl: Object.hasOwn(input, "metrikaUrl")
+                ? input.metrikaUrl
+                : (previous?.metrikaUrl ?? ""),
+              libraryLinks: Object.hasOwn(input, "libraryLinks")
+                ? input.libraryLinks
+                : (previous?.libraryLinks ?? []),
               id: previous?.id || randomUUID(),
               version: (previous?.version || 0) + 1,
               createdAt: previous?.createdAt || now,

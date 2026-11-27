@@ -44,7 +44,7 @@ const columns = {
     "tilda_page_id",
     "published_url",
   ],
-  Links: ["id", "card_id", "kind", "position", "url"],
+  Links: ["id", "card_id", "kind", "position", "url", "label"],
   People: [
     "id",
     "display_name",
@@ -153,6 +153,24 @@ export async function encode(state) {
           url,
         }),
       );
+    if (card.metrikaUrl)
+      add("Links", {
+        id: `${card.id}:metrika0`,
+        card_id: card.id,
+        kind: "metrika",
+        position: 0,
+        url: card.metrikaUrl,
+      });
+    card.libraryLinks?.forEach(({ label, url }, i) =>
+      add("Links", {
+        id: `${card.id}:library${i}`,
+        card_id: card.id,
+        kind: "library",
+        position: i,
+        label,
+        url,
+      }),
+    );
     card.tags.forEach((id, i) =>
       add("CardTags", { card_id: card.id, tag_id: id, position: i }),
     );
@@ -192,7 +210,13 @@ export async function decode(buffer) {
     const sheet = book.getWorksheet(name);
     if (
       !sheet ||
-      keys.some((key, i) => sheet.getRow(1).getCell(i + 1).value !== key)
+      keys.some((key, i) => {
+        const header = sheet.getRow(1).getCell(i + 1).value;
+        return (
+          header !== key &&
+          !(name === "Links" && key === "label" && header === null)
+        );
+      })
     )
       throw problem(
         `Неверная структура листа ${name}. Книга не изменена.`,
@@ -268,6 +292,7 @@ export async function decode(buffer) {
       rows[sheet]
         .filter((r) => r.card_id === c.id)
         .sort((a, b) => a.position - b.position);
+    const links = related("Links");
     return {
       ...c,
       version: Number(c.version),
@@ -277,12 +302,12 @@ export async function decode(buffer) {
         tilda: v.tilda_url,
         published: v.published_url,
       })),
-      tz: related("Links")
-        .filter((l) => l.kind === "tz")
-        .map((l) => l.url),
-      figma: related("Links")
-        .filter((l) => l.kind === "figma")
-        .map((l) => l.url),
+      tz: links.filter((l) => l.kind === "tz").map((l) => l.url),
+      figma: links.filter((l) => l.kind === "figma").map((l) => l.url),
+      metrikaUrl: links.find((l) => l.kind === "metrika")?.url ?? "",
+      libraryLinks: links
+        .filter((l) => l.kind === "library")
+        .map(({ label, url }) => ({ label, url })),
       executors: related("CardPeople").map((p) => p.person_id),
       tags: related("CardTags").map((t) => t.tag_id),
       preview: related("Previews")[0]?.storage_key || "",
@@ -371,8 +396,29 @@ export function validate(card, state, previous) {
     )
   )
     throw problem("Допускаются две страницы одного проекта.");
+  if (typeof card.metrikaUrl !== "string")
+    throw problem("Укажите корректный адрес Яндекс Метрики.");
+  if (
+    !Array.isArray(card.libraryLinks) ||
+    card.libraryLinks.some(
+      (link) =>
+        !link ||
+        typeof link.label !== "string" ||
+        !link.label.trim() ||
+        typeof link.url !== "string" ||
+        !link.url.trim(),
+    )
+  )
+    throw problem("Укажите название и адрес каждой механики.");
+  const newUrls = [
+    card.metrikaUrl,
+    ...card.libraryLinks.map((link) => link.url),
+  ];
+  if (newUrls.some((url) => url && !/^https?:\/\/[^/\s\\][^\s\\]*$/i.test(url)))
+    throw problem("Укажите полный адрес с http:// или https://.");
   const urls = [
     card.repository,
+    ...newUrls,
     ...card.tz,
     ...card.figma,
     ...card.variants.flatMap((v) => [v.tilda, v.published]),

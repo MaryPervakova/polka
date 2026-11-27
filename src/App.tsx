@@ -4,6 +4,8 @@ import { Box, Button, CatalogIcon, Icon, Status } from "./ui";
 import { emptyCard, statuses, types } from "./model";
 import type { Card, Catalogue } from "./model";
 import "./App.css";
+import { ProjectDetail } from "./ProjectDetail";
+import { demoCard, demoPath } from "./projectDemo";
 
 interface Failure {
   message: string;
@@ -33,9 +35,6 @@ async function command(
 }
 function countLabel(n: number) {
   return `${n} ${n % 10 === 1 && n % 100 !== 11 ? "страница" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "страницы" : "страниц"}`;
-}
-function date(value: string, raw = "") {
-  return value ? value.split("-").reverse().join(".") : raw || "—";
 }
 const title = (card: Card) => card.title || "Без названия";
 
@@ -76,15 +75,9 @@ function Dialog({
     </dialog>
   );
 }
-function Preview({
-  card,
-  large = false,
-}: {
-  card: Pick<Card, "preview" | "title">;
-  large?: boolean;
-}) {
+function Preview({ card }: { card: Pick<Card, "preview" | "title"> }) {
   return (
-    <div className={`preview ${large ? "preview-large" : ""}`}>
+    <div className="preview">
       {card.preview ? (
         <img
           src={card.preview}
@@ -92,7 +85,7 @@ function Preview({
         />
       ) : (
         <div className="preview-placeholder">
-          <Icon name="image" size={large ? 36 : 28} />
+          <Icon name="image" size={28} />
           <span>Без превью</span>
         </div>
       )}
@@ -401,245 +394,28 @@ function Catalog({
           {!hasFilters && <small>Все поля необязательны</small>}
         </div>
       )}
-    </div>
-  );
-}
-function LinkList({
-  values,
-  empty = "Ссылок пока нет",
-}: {
-  values: string[];
-  empty?: string;
-}) {
-  return values.length ? (
-    <div className="link-list">
-      {values.map((url, i) => (
-        <a key={`${i}-${url}`} href={url} target="_blank" rel="noreferrer">
-          {url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-          <Icon name="external" size={15} />
+      <div className="card-grid project-demo-tile">
+        <a
+          className="catalog-card"
+          href={demoPath}
+          onClick={(event) => {
+            if (
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey
+            )
+              return;
+            event.preventDefault();
+            go(demoPath);
+          }}
+        >
+          <span className="project-badge">Пример</span>
+          <Preview card={demoCard} />
+          <h2 className="card-title">{demoCard.title}</h2>
         </a>
-      ))}
-    </div>
-  ) : (
-    <span className="muted">{empty}</span>
-  );
-}
-function Detail({
-  card,
-  data,
-  go,
-  action,
-}: {
-  card: Card;
-  data: Catalogue;
-  go: (p: string) => void;
-  action: (a: string, c: Card) => void;
-}) {
-  return (
-    <>
-      <button
-        className="back-link"
-        onClick={() => go(card.deletedAt ? "/trash" : "/")}
-      >
-        <Icon name="arrow" size={17} />
-        {card.deletedAt ? "Корзина" : "Каталог страниц"}
-      </button>
-      <header className="page-heading detail-heading">
-        <div>
-          <h1>{title(card)}</h1>
-          <div className="detail-meta">
-            <Status value={card.status} />
-            {card.type && <span>{card.type}</span>}
-            <span>
-              {data.topics.find((t) => t.id === card.topic)?.name || "Без темы"}
-            </span>
-          </div>
-        </div>
-        <div className="actions">
-          {card.deletedAt ? (
-            <>
-              <Button color="neutral" onClick={() => action("restore", card)}>
-                Восстановить
-              </Button>
-              <Button
-                color="error"
-                variant="text"
-                onClick={() => action("purge", card)}
-              >
-                Удалить безвозвратно
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button
-                variant="outlined"
-                color="neutral"
-                startIcon={<Icon name="edit" size={17} />}
-                onClick={() => go(`/cards/${card.id}/edit`)}
-              >
-                Редактировать
-              </Button>
-              <button
-                className="icon-button danger"
-                aria-label="Удалить карточку"
-                onClick={() => action("trash", card)}
-              >
-                <Icon name="trash" />
-              </button>
-            </>
-          )}
-        </div>
-      </header>
-      {card.deletedAt && (
-        <div className="notice">
-          Карточка в корзине. Восстановите её, чтобы внести изменения.
-        </div>
-      )}
-      <div className="detail-layout">
-        <div className="detail-main">
-          <Preview card={card} large />
-          <section className="detail-section">
-            <h2>
-              {card.variants.length === 2 ? "Страницы проекта" : "Страница"}
-            </h2>
-            {card.variants.map((v, i) => (
-              <div key={i} className="variant-detail">
-                {card.variants.length === 2 && (
-                  <h3>{v.label || `Страница ${i + 1}`}</h3>
-                )}
-                <dl>
-                  <div>
-                    <dt>В проде</dt>
-                    <dd>
-                      <LinkList
-                        values={v.published ? [v.published] : []}
-                        empty="Адрес не указан"
-                      />
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Tilda</dt>
-                    <dd>
-                      <LinkList
-                        values={v.tilda ? [v.tilda] : []}
-                        empty="Ссылка не указана"
-                      />
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            ))}
-            <dl>
-              <div>
-                <dt>Репозиторий</dt>
-                <dd>
-                  <LinkList
-                    values={card.repository ? [card.repository] : []}
-                    empty="Не указан"
-                  />
-                </dd>
-              </div>
-            </dl>
-          </section>
-          <section className="detail-section">
-            <h2>Материалы</h2>
-            <dl>
-              <div>
-                <dt>Техническое задание</dt>
-                <dd>
-                  <LinkList values={card.tz} />
-                </dd>
-              </div>
-              <div>
-                <dt>Лог ТЗ</dt>
-                <dd className="preserve-lines">{card.taskLog || "—"}</dd>
-              </div>
-              <div>
-                <dt>Макеты Figma</dt>
-                <dd>
-                  <LinkList values={card.figma} />
-                </dd>
-              </div>
-            </dl>
-          </section>
-          <section className="detail-section">
-            <h2>Последние изменения страницы</h2>
-            <dl>
-              <div>
-                <dt>Дата</dt>
-                <dd>{date(card.changed, card.changedRaw)}</dd>
-              </div>
-              <div>
-                <dt>Что изменилось</dt>
-                <dd className="preserve-lines">
-                  {card.changeDescription || "—"}
-                </dd>
-              </div>
-            </dl>
-          </section>
-        </div>
-        <aside className="detail-aside">
-          <section>
-            <h2>О проекте</h2>
-            <dl className="vertical">
-              <div>
-                <dt>Заказчик</dt>
-                <dd>{card.customer || "—"}</dd>
-              </div>
-              <div>
-                <dt>Ответственный</dt>
-                <dd>
-                  {data.people.find((p) => p.id === card.responsible)?.name ||
-                    "—"}
-                </dd>
-              </div>
-              <div>
-                <dt>Исполнители</dt>
-                <dd>
-                  {card.executors
-                    .map((id) => data.people.find((p) => p.id === id)?.name)
-                    .filter(Boolean)
-                    .join(", ") || "—"}
-                </dd>
-              </div>
-              <div>
-                <dt>Начало работ</dt>
-                <dd>{date(card.started, card.startedRaw)}</dd>
-              </div>
-            </dl>
-          </section>
-          <section>
-            <h2>Технологии и интеграции</h2>
-            <div className="tag-list">
-              {card.tags.length ? (
-                card.tags.map((id) => {
-                  const t = data.tags.find((t) => t.id === id);
-                  return (
-                    <span className="tag" key={id}>
-                      {t?.name}
-                      {t && !t.selectable && (
-                        <small> · недоступен для выбора</small>
-                      )}
-                    </span>
-                  );
-                })
-              ) : (
-                <span className="muted">Не указаны</span>
-              )}
-            </div>
-          </section>
-          <p className="system-date">
-            Карточка изменена{" "}
-            {new Intl.DateTimeFormat("ru-RU", {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-              timeZone: "Europe/Moscow",
-            }).format(new Date(card.editedAt))}
-          </p>
-        </aside>
       </div>
-    </>
+    </div>
   );
 }
 function Field({
@@ -742,6 +518,10 @@ function CardForm({
           ...draft,
           tz: draft.tz.filter(Boolean),
           figma: draft.figma.filter(Boolean),
+          metrikaUrl: draft.metrikaUrl.trim(),
+          libraryLinks: draft.libraryLinks
+            .map(({ label, url }) => ({ label: label.trim(), url: url.trim() }))
+            .filter(({ label, url }) => label || url),
         },
         preview,
       });
@@ -1042,6 +822,74 @@ function CardForm({
                 values={draft.figma}
                 onChange={(v) => update("figma", v)}
               />
+              <Field label="Ссылка на Яндекс Метрику">
+                {text("metrikaUrl", "https://")}
+              </Field>
+              <div className="field">
+                <span>Механики из библиотеки анимаций</span>
+                {draft.libraryLinks.map((link, index) => (
+                  <div className="form-grid" key={index}>
+                    <Field label={`Название механики ${index + 1}`}>
+                      <input
+                        value={link.label}
+                        onChange={(event) =>
+                          update(
+                            "libraryLinks",
+                            draft.libraryLinks.map((entry, position) =>
+                              position === index
+                                ? { ...entry, label: event.target.value }
+                                : entry,
+                            ),
+                          )
+                        }
+                      />
+                    </Field>
+                    <Field label={`Адрес механики ${index + 1}`}>
+                      <input
+                        placeholder="https://"
+                        value={link.url}
+                        onChange={(event) =>
+                          update(
+                            "libraryLinks",
+                            draft.libraryLinks.map((entry, position) =>
+                              position === index
+                                ? { ...entry, url: event.target.value }
+                                : entry,
+                            ),
+                          )
+                        }
+                      />
+                    </Field>
+                    <button
+                      type="button"
+                      className="text-button"
+                      onClick={() =>
+                        update(
+                          "libraryLinks",
+                          draft.libraryLinks.filter(
+                            (_, position) => position !== index,
+                          ),
+                        )
+                      }
+                    >
+                      Убрать механику {index + 1}
+                    </button>
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  className="text-button add-link"
+                  onClick={() =>
+                    update("libraryLinks", [
+                      ...draft.libraryLinks,
+                      { label: "", url: "" },
+                    ])
+                  }
+                >
+                  <Icon name="plus" size={16} />
+                  Добавить механику
+                </button>
+              </div>
             </section>
             <section className="form-section">
               <div className="section-title">
@@ -1376,7 +1224,7 @@ export default function App() {
   // Initial I/O: state changes only after the HTTP response, never synchronously.
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    void refresh();
+    if (window.location.pathname !== demoPath) void refresh();
   }, [refresh]);
   const navigate = useCallback(
     (next: string) => {
@@ -1385,7 +1233,7 @@ export default function App() {
       setPath(next);
       setPendingPath("");
       window.scrollTo(0, 0);
-      void refresh();
+      if (next !== demoPath) void refresh();
     },
     [refresh],
   );
@@ -1404,7 +1252,7 @@ export default function App() {
         setPendingPath(next);
       } else {
         setPath(next);
-        void refresh();
+        if (next !== demoPath) void refresh();
       }
     };
     const before = (e: BeforeUnloadEvent) => {
@@ -1476,7 +1324,9 @@ export default function App() {
     }
   }
   let content: ReactNode;
-  if (!data)
+  if (path === demoPath)
+    content = <ProjectDetail key={demoPath} card={demoCard} go={go} demo />;
+  else if (!data)
     content = loadError ? (
       <div className="empty-state">
         <h1>Каталог недоступен</h1>
@@ -1581,7 +1431,15 @@ export default function App() {
       />
     );
   else if (card && path === `/cards/${card.id}`)
-    content = <Detail card={card} data={data} go={go} action={action} />;
+    content = (
+      <ProjectDetail
+        key={card.id}
+        card={card}
+        data={data}
+        go={go}
+        action={action}
+      />
+    );
   else
     content = (
       <div className="empty-state">
@@ -1592,9 +1450,16 @@ export default function App() {
         </Button>
       </div>
     );
+  const isDetail = path === demoPath || (card && path === `/cards/${card.id}`);
   return (
     <div
-      className={path === "/" ? "app-shell catalog-shell" : "app-shell"}
+      className={
+        path === "/"
+          ? "app-shell catalog-shell"
+          : isDetail
+            ? "app-shell project-shell"
+            : "app-shell"
+      }
       data-ui
     >
       <a className="skip-link" href="#main">
@@ -1614,13 +1479,23 @@ export default function App() {
               go("/");
             }}
           >
-            <CatalogIcon name="logo" />
+            {isDetail ? (
+              <img src="/project-detail/imgIconDesignBoundingBox.svg" alt="" />
+            ) : (
+              <CatalogIcon name="logo" />
+            )}
           </a>
           <div className="sidebar-actions">
-            {([
-              { path: "/dictionaries", name: "Справочники", icon: "settings" },
-              { path: "/trash", name: "Корзина", icon: "trash" },
-            ] as const).map((link) => (
+            {(
+              [
+                {
+                  path: "/dictionaries",
+                  name: "Справочники",
+                  icon: "settings",
+                },
+                { path: "/trash", name: "Корзина", icon: "trash" },
+              ] as const
+            ).map((link) => (
               <a
                 key={link.path}
                 href={link.path}
@@ -1633,7 +1508,18 @@ export default function App() {
                   go(link.path);
                 }}
               >
-                <CatalogIcon name={link.icon} />
+                {isDetail ? (
+                  <img
+                    src={
+                      link.icon === "settings"
+                        ? "/project-detail/imgIconSystemDevicesGearSix.svg"
+                        : "/project-detail/imgIconOfficeEditingTrashSimple.svg"
+                    }
+                    alt=""
+                  />
+                ) : (
+                  <CatalogIcon name={link.icon} />
+                )}
                 {link.path === "/trash" &&
                   Boolean(data?.cards.some((card) => card.deletedAt)) && (
                     <span className="nav-count">
@@ -1645,11 +1531,19 @@ export default function App() {
           </div>
         </nav>
         <div className="sidebar-profile" aria-hidden="true">
-          <CatalogIcon name="profile" />
+          {isDetail ? (
+            <img src="/project-detail/imgIconPeopleUser.svg" alt="" />
+          ) : (
+            <CatalogIcon name="profile" />
+          )}
         </div>
       </aside>
       <main id="main" className="main-content">
-        {loadError && data && <FailureMessage error={loadError} />}
+        {loadError && data && path !== demoPath && (
+          <div className={isDetail ? "project-load-error" : undefined}>
+            <FailureMessage error={loadError} />
+          </div>
+        )}
         {content}
       </main>
       {toast && (

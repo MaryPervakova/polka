@@ -12,6 +12,10 @@ export interface Variant {
   tilda: string;
   published: string;
 }
+export interface LibraryLink {
+  label: string;
+  url: string;
+}
 export interface Card {
   id: string;
   version: number;
@@ -29,6 +33,8 @@ export interface Card {
   changedRaw: string;
   changeDescription: string;
   repository: string;
+  metrikaUrl: string;
+  libraryLinks: LibraryLink[];
   variants: Variant[];
   tz: string[];
   figma: string[];
@@ -75,6 +81,8 @@ export function emptyCard(): Card {
     changedRaw: "",
     changeDescription: "",
     repository: "",
+    metrikaUrl: "",
+    libraryLinks: [],
     variants: [{ label: "", tilda: "", published: "" }],
     tz: [],
     figma: [],

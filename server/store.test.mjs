@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createServer } from "node:http";
 import { once } from "node:events";
+import ExcelJS from "exceljs";
 import { createStore, encode, decode } from "./store.mjs";
 import { polkaApi } from "./plugin.mjs";
 
@@ -26,6 +27,8 @@ function blank() {
     changedRaw: "",
     changeDescription: "",
     repository: "",
+    metrikaUrl: "",
+    libraryLinks: [],
     variants: [{ label: "", tilda: "", published: "" }],
     tz: [],
     figma: [],
@@ -49,6 +52,33 @@ test("XLSX preserves Unicode, formula-like text, long fields, links and empty va
   };
   const state = { revision: 1, cards: [c], topics: [], tags: [], people: [] };
   assert.deepEqual(await decode(await encode(state)), state);
+});
+test("legacy Links headers and new link pairs round trip through XLSX", async () => {
+  const c = {
+    ...blank(),
+    id: "card",
+    version: 1,
+    order: 1,
+    tz: ["https://example.test/tz"],
+  };
+  const state = { revision: 1, cards: [c], topics: [], tags: [], people: [] };
+  const oldBook = new ExcelJS.Workbook();
+  await oldBook.xlsx.load(await encode(state));
+  oldBook.getWorksheet("Links").getRow(1).getCell(6).value = null;
+  assert.deepEqual(await decode(await oldBook.xlsx.writeBuffer()), state);
+  c.metrikaUrl = "https://example.test/metric?counter=1";
+  c.libraryLinks = [
+    { label: "=Название", url: "https://example.test/transition#round" },
+    {
+      label: "Анимация".repeat(2000),
+      url: "http://example.test/animation#hover",
+    },
+  ];
+  const bytes = await encode(state);
+  const book = new ExcelJS.Workbook();
+  await book.xlsx.load(bytes);
+  assert.equal(book.getWorksheet("Links").getRow(1).getCell(6).value, "label");
+  assert.deepEqual(await decode(bytes), state);
 });
 test("single writer, serial queue, failed mutation and external modification protection", async (t) => {
   const dir = await mkdtemp(join(tmpdir(), "polka-store-test-"));
@@ -193,6 +223,48 @@ test("local API: optional fields, conflicts, Tilda duplicates, trash, dictionari
     { action: "save", card: { ...blank(), changed: "2026-02-30" } },
     400,
   );
+  const metrikaUrl = "https://example.test/metrika?counter=19#summary";
+  const libraryLinks = [
+    { label: "Круглый переход", url: "https://example.test/transition#round" },
+    { label: "Наведение", url: "http://example.test/hover#button" },
+  ];
+  const newLinks = await send({
+    action: "save",
+    card: { ...c, metrikaUrl, libraryLinks },
+  });
+  c = newLinks.state.cards.find((x) => x.id === c.id);
+  assert.equal(c.metrikaUrl, metrikaUrl);
+  assert.deepEqual(c.libraryLinks, libraryLinks);
+  const {
+    metrikaUrl: savedMetric,
+    libraryLinks: savedLinks,
+    ...oldClientCard
+  } = c;
+  const oldClientSave = await send({
+    action: "save",
+    card: { ...oldClientCard, title: "Обновление старым клиентом" },
+  });
+  c = oldClientSave.state.cards.find((x) => x.id === c.id);
+  assert.equal(c.metrikaUrl, savedMetric);
+  assert.deepEqual(c.libraryLinks, savedLinks);
+  for (const patch of [
+    { metrikaUrl: "https:example.test" },
+    { metrikaUrl: 10 },
+    { libraryLinks: [{ label: " ", url: metrikaUrl }] },
+    { libraryLinks: [{ label: "Без адреса", url: "" }] },
+    {
+      libraryLinks: [{ label: "Некорректный URL", url: "javascript:alert(1)" }],
+    },
+  ]) {
+    await send({ action: "save", card: { ...c, ...patch } }, 400);
+  }
+  const cleared = await send({
+    action: "save",
+    card: { ...c, metrikaUrl: "", libraryLinks: [] },
+  });
+  c = cleared.state.cards.find((x) => x.id === c.id);
+  assert.equal(c.metrikaUrl, "");
+  assert.deepEqual(c.libraryLinks, []);
   const futureStart = await send({
     action: "save",
     card: {
