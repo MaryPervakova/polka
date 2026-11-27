@@ -2,7 +2,7 @@ window.STATE =
 {
   "version": 2,
   "slug": "project-detail",
-  "dir": "2026-11-27-project-detail--wip",
+  "dir": "2026-11-27-project-detail",
   "title": "Страница проекта или продукта",
   "mode": "semi",
   "depth": "normal",
@@ -11,10 +11,10 @@ window.STATE =
   "memoryFile": "AGENTS.md",
   "memoryOwner": "user",
   "skillDir": "/Users/maria/.agents/skills/autopilot",
-  "baseCommit": null,
+  "baseCommit": "98312dc",
   "startedAt": "2026-11-27T15:35:31+03:00",
-  "updatedAt": "2026-11-27T15:39:10+03:00",
-  "finishedAt": null,
+  "updatedAt": "2026-11-27T16:01:19+03:00",
+  "finishedAt": "2026-11-27T16:01:19+03:00",
   "stages": [
     {
       "id": "preflight",
@@ -42,26 +42,33 @@ window.STATE =
     },
     {
       "id": "plan",
-      "status": "active",
-      "startedAt": "2026-11-27T15:39:10+03:00"
+      "status": "done",
+      "startedAt": "2026-11-27T15:39:10+03:00",
+      "finishedAt": "2026-11-27T15:39:25+03:00"
     },
     {
       "id": "build",
-      "status": "pending"
+      "status": "done",
+      "startedAt": "2026-11-27T15:39:25+03:00",
+      "finishedAt": "2026-11-27T15:52:22+03:00"
     },
     {
       "id": "review",
-      "status": "pending"
+      "status": "done",
+      "startedAt": "2026-11-27T15:52:22+03:00",
+      "finishedAt": "2026-11-27T16:01:19+03:00"
     },
     {
       "id": "final",
-      "status": "pending"
+      "status": "done",
+      "startedAt": "2026-11-27T16:01:19+03:00",
+      "finishedAt": "2026-11-27T16:01:19+03:00"
     }
   ],
   "requirements": {
     "total": 8,
-    "done": 0,
-    "inTicket": 8,
+    "done": 8,
+    "inTicket": 0,
     "inSpec": 0,
     "placeholder": 0,
     "deferred": 0,
@@ -90,12 +97,48 @@ window.STATE =
       ],
       "review": "нет",
       "model": "обычная",
-      "status": "pending",
+      "status": "done",
+      "startedAt": "2026-11-27T15:39:25+03:00",
+      "finishedAt": "2026-11-27T15:52:22+03:00",
       "retries": 0,
-      "repairs": 0
+      "repairs": 0,
+      "tests": {
+        "passed": 4,
+        "failed": 0
+      },
+      "commit": "b01dd98"
+    },
+    {
+      "id": "F1",
+      "title": "Длинное название темы",
+      "requirements": [
+        "R02",
+        "R03"
+      ],
+      "blockedBy": [],
+      "wave": 2,
+      "zone": [
+        "src/ProjectDetail.css",
+        "src/ProjectDetail.tsx"
+      ],
+      "review": "да — ремонт ветки",
+      "model": "сильная",
+      "status": "done",
+      "retries": 0,
+      "repairs": 0,
+      "startedAt": "2026-11-27T15:55:51+03:00",
+      "finishedAt": "2026-11-27T16:01:19+03:00",
+      "tests": {
+        "passed": 4,
+        "failed": 0
+      },
+      "commit": "858d36b"
     }
   ],
-  "tests": null,
+  "tests": {
+    "passed": 4,
+    "failed": 0
+  },
   "debt": {
     "placeholders": [],
     "assumptions": [],
@@ -109,15 +152,25 @@ window.STATE =
     "items": []
   },
   "concerns": [],
-  "blind": null,
+  "blind": {
+    "checked": 8,
+    "matched": 8,
+    "mismatches": []
+  },
   "beats": [
     "2026-11-27T15:35:31+03:00",
     "2026-11-27T15:35:57+03:00",
     "2026-11-27T15:35:58+03:00",
     "2026-11-27T15:38:03+03:00",
-    "2026-11-27T15:39:10+03:00"
+    "2026-11-27T15:39:10+03:00",
+    "2026-11-27T15:39:25+03:00",
+    "2026-11-27T15:52:22+03:00",
+    "2026-11-27T15:55:51+03:00",
+    "2026-11-27T15:56:05+03:00",
+    "2026-11-27T16:00:09+03:00",
+    "2026-11-27T16:01:19+03:00"
   ],
-  "rev": 12,
+  "rev": 26,
   "waiting": null,
   "waits": [
     {
@@ -199,48 +252,144 @@ window.STATE =
       "g": "G3",
       "ok": true,
       "problems": 0
+    },
+    {
+      "t": "2026-11-27T15:39:25+03:00",
+      "k": "stage",
+      "id": "build",
+      "act": "start"
+    },
+    {
+      "t": "2026-11-27T15:39:25+03:00",
+      "k": "ticket",
+      "ids": [
+        "01"
+      ],
+      "act": "start"
+    },
+    {
+      "t": "2026-11-27T15:52:22+03:00",
+      "k": "ticket",
+      "ids": [
+        "01"
+      ],
+      "act": "done",
+      "tests": {
+        "passed": 4,
+        "failed": 0
+      }
+    },
+    {
+      "t": "2026-11-27T15:52:22+03:00",
+      "k": "stage",
+      "id": "review",
+      "act": "start"
+    },
+    {
+      "t": "2026-11-27T15:55:51+03:00",
+      "k": "tickets",
+      "n": 2
+    },
+    {
+      "t": "2026-11-27T15:55:51+03:00",
+      "k": "ticket",
+      "ids": [
+        "F1"
+      ],
+      "act": "start"
+    },
+    {
+      "t": "2026-11-27T15:56:05+03:00",
+      "k": "add",
+      "key": "report",
+      "n": 2
+    },
+    {
+      "t": "2026-11-27T16:00:09+03:00",
+      "k": "ticket",
+      "ids": [
+        "F1"
+      ],
+      "act": "review"
+    },
+    {
+      "t": "2026-11-27T16:01:19+03:00",
+      "k": "ticket",
+      "ids": [
+        "F1"
+      ],
+      "act": "done",
+      "tests": {
+        "passed": 4,
+        "failed": 0
+      }
+    },
+    {
+      "t": "2026-11-27T16:01:19+03:00",
+      "k": "stage",
+      "id": "final",
+      "act": "start"
+    },
+    {
+      "t": "2026-11-27T16:01:19+03:00",
+      "k": "gate",
+      "g": "G4",
+      "ok": true,
+      "checked": 8,
+      "matched": 8
+    },
+    {
+      "t": "2026-11-27T16:01:19+03:00",
+      "k": "tests",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "t": "2026-11-27T16:01:19+03:00",
+      "k": "finish",
+      "result": "Страница проекта и продукта доступна в каталоге. Проверены восемь требований, три десктопных размера и совместимость Excel."
     }
   ],
   "reqList": [
     {
       "id": "R01",
       "text": "«макет для страницы проекта или продукта»",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R02",
       "text": "«все блоки размещены в рамках одного экрана»",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R03",
       "text": "«Скролл в блоке появляется только если много информации»",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R04",
       "text": "«Метрика на данный момент просто статичный блок для компоновки пространства»",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R05",
       "text": "«Добавь на стра каталога эту страницу»",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R06",
       "text": "«Тильда, фигрм, сайт, техническое задание, яндекс метрика - это ссылка - по ним можно перейти или скопировпть»",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R07",
       "text": "«Чипы из блока технологии: не кликабедьные»",
-      "status": "in-ticket"
+      "status": "done"
     },
     {
       "id": "R08",
       "text": "«Чипы из блока библиотека: кликабельные, переход на страницу в блоком»",
-      "status": "in-ticket"
+      "status": "done"
     }
   ],
   "gates": {
@@ -261,7 +410,17 @@ window.STATE =
       "ok": true,
       "at": "2026-11-27T15:39:10+03:00",
       "problems": 0
+    },
+    "G4": {
+      "ok": true,
+      "at": "2026-11-27T16:01:19+03:00",
+      "checked": 8,
+      "matched": 8
     }
   },
-  "result": null
+  "result": "Страница проекта и продукта доступна в каталоге. Проверены восемь требований, три десктопных размера и совместимость Excel.",
+  "report": [
+    "В подробной карточке старый удалённый тег сохраняет имя, а пометка о недоступности для выбора видна при редактировании.",
+    "Кнопка Figma в примере открывает макет страницы «Полки». Назначение уточняется подсказкой."
+  ]
 }
