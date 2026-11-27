@@ -291,12 +291,12 @@ export function ProjectDetail({
               <span className="project-badge">Карточка в корзине</span>
             )}
           </div>
-          <h1>{title}</h1>
-          {demo ? (
-            <p>Познавательные экскурсии для пассажиров транспорта</p>
-          ) : (
-            <p>{topic || "Без темы"}</p>
-          )}
+          <h1 tabIndex={0}>{title}</h1>
+          <p tabIndex={0}>
+            {demo
+              ? "Познавательные экскурсии для пассажиров транспорта"
+              : topic || "Без темы"}
+          </p>
         </div>
         {action && (
           <div className="project-actions">

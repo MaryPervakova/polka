@@ -36,6 +36,8 @@
 .project-heading-copy {
   min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: 8px;
 }
 .project-heading h1 {
@@ -49,6 +51,8 @@
 .project-heading p {
   font-size: 16px;
   line-height: 20px;
+  max-height: 40px;
+  overflow: auto;
 }
 .project-badges,
 .project-actions {
