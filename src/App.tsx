@@ -6,6 +6,9 @@ import type { Card, Catalogue } from "./model";
 import "./App.css";
 import { ProjectDetail } from "./ProjectDetail";
 import { demoCard, demoPath } from "./projectDemo";
+import field from "./vendor/ic-kit/components/TextField/TextField.module.css";
+
+const catalogFieldClass = `${field.control} ${field.sizeMd} ${field.variantFilled} ${field.colorPrimary}`;
 
 interface Failure {
   message: string;
@@ -144,7 +147,8 @@ function Filter({
       }}
     >
       <button
-        className={`filter-trigger ${values.length ? "selected" : ""}`}
+        className={`filter-trigger ${catalogFieldClass}`}
+        data-focused={open}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
@@ -279,7 +283,7 @@ function Catalog({
         </Button>
       </header>
       <div className="catalog-tools">
-        <div className="search-field">
+        <div className={`search-field ${catalogFieldClass}`}>
           <CatalogIcon name="search" />
           <input
             aria-label="Поиск по названию или адресу"
@@ -327,6 +331,29 @@ function Catalog({
             }
           />
         </div>
+        <div className="catalog-views" role="group" aria-label="Вид каталога">
+          <button
+            type="button"
+            disabled
+            aria-pressed="true"
+            aria-label="Плитка"
+          >
+            <img
+              src="/catalog-icons/gridfour.svg"
+              alt=""
+              width="16"
+              height="16"
+            />
+          </button>
+          <button
+            type="button"
+            disabled
+            aria-pressed="false"
+            aria-label="Список"
+          >
+            <img src="/catalog-icons/rows.svg" alt="" width="16" height="16" />
+          </button>
+        </div>
       </div>
       <div className="catalog-topics" role="group" aria-label="Тематики">
         {topics.map(({ id, name, count }) => (
@@ -340,17 +367,6 @@ function Catalog({
           </button>
         ))}
       </div>
-      {(hasFilters || search) && (
-        <div className="catalog-feedback">
-          <p aria-live="polite">
-            {query && "Поиск по всем тематикам · "}
-            {countLabel(filtered.length)}
-          </p>
-          <button className="text-button" onClick={clear}>
-            Сбросить всё
-          </button>
-        </div>
-      )}
       {filtered.length ? (
         <div className="card-grid">
           {filtered.map((c) => (

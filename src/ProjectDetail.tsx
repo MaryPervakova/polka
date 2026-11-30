@@ -254,13 +254,13 @@ export function ProjectDetail({
       />
     );
   }
-  const figmaLinks = (showMissing: boolean) =>
-    card.figma.length
-      ? card.figma.map((url, index) => (
+  const figmaLinks = (showMissing: boolean, urls = card.figma) =>
+    urls.length
+      ? urls.map((url, index) => (
           <LinkTile
             key={index}
             label={card.figma.length > 1 ? `Figma ${index + 1}` : "Figma"}
-            accessibleLabel={demo ? "Макет примера в Figma" : undefined}
+            accessibleLabel={undefined}
             url={url}
             icon="figma"
             onCopy={(value) => void copy(value)}
@@ -564,8 +564,8 @@ export function ProjectDetail({
                       onCopy={(value) => void copy(value)}
                     />
                   ))}
-                  {demo && link("Техническое задание", "", "link")}
-                  {figmaLinks(demo)}
+                  {demo && !card.tz.length && link("Техническое задание", "", "link")}
+                  {figmaLinks(demo, demo ? card.tz : card.figma)}
                 </div>
               </>
             )}

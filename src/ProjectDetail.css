@@ -503,3 +503,47 @@
     min-height: 220px;
   }
 }
+
+
+/* The overview height follows the first-screen preview from the design. */
+.project-grid {
+  grid-template-rows: minmax(0, min(calc(26cqw + 24px), 60%)) minmax(0, 1fr);
+}
+.project-overview {
+  grid-template-columns: minmax(0, 1.44fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.project-cover {
+  align-self: start;
+  aspect-ratio: 535 / 334;
+  max-height: 100%;
+}
+.project-cover img {
+  aspect-ratio: 535 / 334;
+  object-fit: cover;
+}
+.project-sidebar {
+  grid-template-rows: 102px repeat(2, minmax(0, 1fr));
+}
+.project-person {
+  height: 102px;
+  padding: 16px;
+  gap: 12px;
+  justify-content: flex-start;
+}
+.project-copy {
+  transition: background-color 150ms ease;
+}
+.project-copy:enabled:hover {
+  background: var(--neutral-tonal-hover);
+  box-shadow: 0 0 0 4px var(--neutral-tonal-hover);
+}
+.project-copy:enabled:active {
+  background: var(--neutral-tonal-active, var(--neutral-tonal-hover));
+}
+.project-copy:focus-visible {
+  outline: 2px solid var(--btn-focus-ring);
+  outline-offset: 3px;
+}
+
+.project-shell .main-content { container-type: inline-size; }
